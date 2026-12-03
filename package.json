@@ -1,0 +1,10 @@
+{
+  "name": "persona-ux-testing",
+  "version": "0.1.0",
+  "description": "Parallel persona-based UX testing for web apps",
+  "type": "module",
+  "bin": { "persona-test": "./src/cli.js" },
+  "scripts": { "test": "node --test", "demo": "node demo/server.js" },
+  "dependencies": { "@anthropic-ai/sdk": "^0.71.0", "playwright": "^1.56.0", "js-yaml": "^4.1.0" },
+  "devDependencies": {}
+}

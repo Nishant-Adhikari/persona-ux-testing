@@ -1,0 +1,35 @@
+- name: Busy Founder
+  role: Non-technical decision maker, on a phone, between meetings
+  goal: Decide in under 2 minutes whether this product is worth a trial
+  patience: low
+  tech_level: low
+  viewport: mobile
+  success: Reaches pricing and can state what the product costs
+- name: Budget Owner
+  role: Buyer responsible for the budget
+  goal: Find hidden costs, plan limits, and contract terms
+  patience: medium
+  tech_level: medium
+  viewport: desktop
+  success: Can explain the total cost and terms
+- name: Technical Evaluator
+  role: Engineer evaluating technical fit
+  goal: Find documentation and integration details
+  patience: high
+  tech_level: high
+  viewport: desktop
+  success: Finds implementation details and confirms technical fit
+- name: First-Time Visitor
+  role: New visitor with no prior context
+  goal: Understand what the product does and find the next step
+  patience: medium
+  tech_level: medium
+  viewport: desktop
+  success: Understands the product and reaches a relevant next step
+- name: Returning Power User
+  role: Experienced user looking for advanced capabilities
+  goal: Find advanced features and shortcuts
+  patience: high
+  tech_level: high
+  viewport: desktop
+  success: Reaches the advanced feature area

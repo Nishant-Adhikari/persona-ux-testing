@@ -4,7 +4,7 @@ Run synthetic personas through real browser sessions to surface usability fricti
 
 ## Quickstart
 
-Requires Node.js 20+ and a working Anthropic API key.
+Requires Node.js 20+ and an LLM provider: an Anthropic API key (default), or the Gemini CLI signed in with a Google account (see Providers below).
 
 ```sh
 npm install
@@ -20,6 +20,18 @@ npx persona-test run --url http://127.0.0.1:4173 --tasks examples/tasks.yaml --p
 ```
 
 `ANTHROPIC_MODEL` optionally selects the model (default `claude-sonnet-4-5`). The API key is read only from the environment.
+
+## Providers
+
+The model behind the personas and the reviewer pass is chosen with `LLM_PROVIDER`:
+
+- `anthropic` (default) — Anthropic API via `ANTHROPIC_API_KEY`, as above.
+- `gemini` — the locally installed Gemini CLI, signed in with a Google account (for example a Google AI Pro subscription). No API key is used: the runner invokes `gemini` headlessly in read-only plan mode and strips `GEMINI_API_KEY` / `GOOGLE_API_KEY` from the child environment, so the CLI always uses its signed-in account auth. `GEMINI_MODEL` optionally selects the model (default `gemini-2.5-flash`).
+
+```sh
+export LLM_PROVIDER=gemini
+npx persona-test run --url http://127.0.0.1:4173 --tasks examples/tasks.yaml --personas examples/personas.yaml --out runs/demo
+```
 
 ## Captures
 

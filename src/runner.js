@@ -1,10 +1,8 @@
-import Anthropic from '@anthropic-ai/sdk';
 import { chromium } from 'playwright';
 import path from 'node:path';
 import fs from 'node:fs/promises';
-import { writeCapture } from './capture.js';
-
-const model = process.env.ANTHROPIC_MODEL || 'claude-sonnet-4-5';
+import { writeCapture, reviewerPrompt } from './capture.js';
+import { completeText } from './llm.js';
 const patience = { low: 15, medium: 25, high: 40 };
 const system = `You are a synthetic UX tester following one persona's goal. Inspect the page and choose exactly one action. Return JSON only: {"action":"goto|click|fill|press|done","selector":"CSS selector or empty","value":"URL/text/key or empty","reasoning":"one concise sentence","friction":"observed issue or null","outcome":"succeeded|blocked|null"}. Use visible DOM and current URL. Do not claim success without evidence. If stuck, use done with outcome blocked.`;
 
@@ -44,15 +42,11 @@ export async function runPersona({ url, task, persona, outDir, llm }) {
 }
 
 async function ask(prompt) {
-  const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
-  const response = await client.messages.create({ model, max_tokens: 500, system, messages: [{ role: 'user', content: prompt }] });
-  const text = response.content.find(x=>x.type==='text')?.text || '{}';
-  return JSON.parse(text.replace(/^```(?:json)?\s*|\s*```$/g,''));
+  const text = await completeText({ system, prompt, maxTokens: 500 });
+  return JSON.parse((text || '{}').replace(/^```(?:json)?\s*|\s*```$/g,''));
 }
 
 export async function review(captures) {
-  const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
-  const response = await client.messages.create({ model, max_tokens: 3000, messages: [{ role:'user', content: reviewerPrompt(captures) }] });
-  return response.content.find(x=>x.type==='text')?.text || 'No findings returned.';
+  const text = await completeText({ prompt: reviewerPrompt(captures), maxTokens: 3000 });
+  return text || 'No findings returned.';
 }
-import { reviewerPrompt } from './capture.js';
